@@ -52,12 +52,7 @@ $ npm run connector:pre-undeploy
 
 Setup correct environment variables: check `processor/src/config/config.ts` for default values.
 
-Make sure commercetools client credential have at least the following permissions:
-
-* `manage_payments`
-* `manage_checkout_payment_intents`
-* `view_sessions`
-* `introspect_oauth_tokens`
+Make sure the commercetools client credentials have the scopes Checkout requires, see [Required scopes](https://docs.commercetools.com/learning-implement-checkout/implement-commercetools-checkout/set-up-checkout#required-scopes).
 
 ```
 npm run dev

@@ -3,21 +3,21 @@
     <img alt="commercetools logo" src="https://unpkg.com/@commercetools-frontend/assets/logos/commercetools_primary-logo_horizontal_RGB.png">
   </a><br>
   <a href="https://www.braintreepayments.com/">
-    <img alt="braintree logo" src="https://www.braintreepayments.com/images/braintree-logo-black.png">
+    <img alt="Braintree by PayPal logo" src="https://www.paypalobjects.com/paypal-ui/logos/svg/braintree-pp-color.svg">
   </a><br>
 </p>
 
-This is a checkout compatible [connect application](https://marketplace.commercetools.com/) to integrate Braintree into Commercetools.
+Braintree by PayPal for Composable Commerce and Checkout is a Checkout compatible [connect application](https://docs.commercetools.com/connect) to integrate Braintree into commercetools.
 
-[PayPal Braintree commercetools connector](https://marketplace.commercetools.com/integration/paypal-braintree) is available in the commercetools marketplace.
+It is listed among the [commercetools technology partners](https://commercetools.com/technology-partners/paypal-braintree).
 
-The payments demo can be seen at https://mediaopt.github.io/braintree-demo and [demo GitHub repository](https://github.com/mediaopt/braintree-demo).
+The payments demo can be seen at https://braintree-paypal-demo.mediao.pt/braintree/ and [demo GitHub repository](https://github.com/mediaopt/braintree-demo).
 
 ## For Existing Users
 
-**ALL EXISTING FUNCTIONALITY OF EXTENSION, NOTIFICATIONS AND EVENTS MODULES IS PRESERVED UPON UPGRADE TO COMMERCETOOLS CHECKOUT COMPATIBLE EDITION.**
+**ALL EXISTING FUNCTIONALITY OF EXTENSION, NOTIFICATIONS AND EVENTS MODULES IS PRESERVED UPON UPGRADE TO commercetools CHECKOUT COMPATIBLE EDITION.**
 
-### Using the connector without the checkout mode
+### Using the connector without the Checkout mode
 
 - The configuration values that are same for different modules are now submitted once as [inheritAs.configuration](https://docs.commercetools.com/connect/development#configure-connectyaml).
 - During installation the warning "Missing env variables for processor and enabler, skipping deployment of these modules" will be shown, but you can safely ignore it.
@@ -29,28 +29,29 @@ The payments demo can be seen at https://mediaopt.github.io/braintree-demo and [
 
 ### Using the [Braintree npm client](https://www.npmjs.com/package/braintree-commercetools-client)
 
-The client is discontinued due to low interest. The core functionality is transferred to the checkout compatible connector edition enabler and processor modules. The following functionality is not included in this build:
+The client is discontinued due to low interest. The core functionality is transferred to the Checkout compatible connector edition enabler and processor modules. The following functionality is not included in this build:
 
 - Storing a new PayPal account or ACH bank account, and reusing a previously saved one — please open an issue if you need this.
 - Vault without purchase (Pure Vault) — please open an issue if you need this.
 
-#### Migrating to the checkout compatible connector
+#### Migrating to the Checkout compatible connector
 
-The processor module now provides the synchronization that was previously the merchant responsibility and had to be built on the bff side, therefore previous link-based properties related to interactions with the Braintree API are now replaced with one link to the installed processor application. All customization of the payment buttons is now done at the processor side as well. Please see the section Checkout mode and [github](https://github.com/mediaopt/braintree-demo) for implementation details.
+The processor module now provides the synchronization that was previously the merchant responsibility and had to be built on the bff side, therefore previous link-based properties related to interactions with the Braintree API are now replaced with one link to the installed processor application. All customization of the payment buttons is now done at the processor side as well. Please see [Checkout mode installation and configuration](#checkout-mode-installation-and-configuration) and [GitHub](https://github.com/mediaopt/braintree-demo) for implementation details. To host the payment components yourself instead of using commercetools Checkout, see [enabler](docs/README.md#enabler).
 
-## Checkout Mode
+## Modes
 
-The connector includes a checkout mode for faster, streamlined payment processing:
+- **Composable Commerce mode** (`braintree-extension`, `braintree-notifications`, `braintree-commercetools-events`):
+  your backend triggers Braintree calls by updating commercetools payments and customers, handled by an
+  [API Extension](https://docs.commercetools.com/api/projects/api-extensions).
+- **Checkout mode** (all five modules, adding `processor` and `enabler`): the payment components run in
+  [commercetools Checkout](https://docs.commercetools.com/checkout/overview), and payments are managed afterwards through
+  the [Payment Intents API](https://docs.commercetools.com/checkout/payment-intents-api).
 
-- **PayPal SDK Frontend**: The enabler module provides a frontend based on the PayPal SDK for quick checkout integration.
-- **Performance Optimized**: The processor module uses the Commercetools Checkout API for faster cart and payment API interactions.
-- **Limited Scope**: The processor is designed to be used together with the `enabler` to drive the [checkout flow](https://docs.commercetools.com/learning-implement-checkout/implement-commercetools-checkout/intro-to-commercetools-checkout); the only part of the API meant to be triggered manually, not through the enabler, is the [Payment Intents API](https://docs.commercetools.com/checkout/payment-intents-api). Merchants call this on commercetools' own Checkout host (`checkout.<region>.commercetools.com/{projectKey}/payment-intents/{paymentId}`), which forwards the request internally to this connector's `POST /operations/payment-intents/:id` route — merchants should not call that route on the processor directly (see "Checkout mode" below for the local-testing exception). See the "Checkout" → "Payment Intents" folder of the [Postman collection](docs/Braintree.postman_collection.json) for request examples. See [Payment Intents](docs/Intents.md) for how each action maps to Braintree.
-
-**Note**: The main purpose of processor and enabler modules is to provide full compatibility with commercetools checkout. Previously existing fine-grained API control and customization is still available via extension module.
+How each module works: [docs](docs).
 
 ### Checkout mode installation and configuration
 
-To use the checkout compatible connector please create a checkout application in the [merchant center](https://docs.commercetools.com/checkout/overview#merchant-center-configuration). In the application payment integrations you can select this connector and configure payment methods available. Please note that the connector only supports standard payments and express payments. It is your responsibility to configure the relevant restriction for your payment methods. This includes, but doesn't limit to, local payment methods (Example: for Przelewy24 country PL is required, set it as billingAddress.country = "PL").
+To use the Checkout compatible connector please create a Checkout application in the [Merchant Center](https://docs.commercetools.com/checkout/overview#merchant-center-configuration). In the application payment integrations you can select this connector and configure payment methods available. Please note that the connector only supports standard payments and express payments. It is your responsibility to configure the relevant restriction for your payment methods. This includes, but doesn't limit to, local payment methods (Example: for Przelewy24 country PL is required, set it as billingAddress.country = "PL").
 
 If a sale is refused because the cart changed so that the payment no longer matches what the buyer approved (e.g. in
 the PayPal window), make sure that you call
@@ -59,7 +60,7 @@ after such cart changes.
 
 #### Payment methods and their restrictions
 
-| Category | Method              | previous name (npm client)         | checkout reference | Country requirement                                           | Currency requirement           | Recommended predicates                                                                                   |
+| Category | Method              | previous name (npm client)         | Checkout reference | Country requirement                                           | Currency requirement           | Recommended predicates                                                                                   |
 | -------- | ------------------- | ---------------------------------- | ------------------ | ------------------------------------------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------------------- |
 | Standard | Credit Card¹        | `CreditCard`                       | `card`             | None enforced by the connector                                | None enforced by the connector | None needed                                                                                              |
 | Standard | PayPal              | `PayPal`                           | `paypal`           | None enforced by the connector                                | None enforced by the connector | None needed                                                                                              |
@@ -70,7 +71,7 @@ after such cart changes.
 | Stored   | Credit Card (saved) | `CreditCardStored`                 | `card`             | None enforced by the connector                                | None enforced by the connector | None needed                                                                                              |
 | Express  | PayPal Buy Now      | `PayPal` (via the express builder) | `paypal`           | None enforced by the connector                                | None enforced by the connector | None needed                                                                                              |
 | Local    | Bancontact          | `bancontact`                       | `bancontactcard`   | BE                                                            | EUR                            | `billingAddress.country = "BE" and totalPrice.currencyCode = "EUR"`                                      |
-| Local    | Blik                | `blik`                             | `blik`             | PL                                                            | PLN                            | `billingAddress.country = "PL" and totalPrice.currencyCode = "PLN"`                                      |
+| Local    | BLIK                | `blik`                             | `blik`             | PL                                                            | PLN                            | `billingAddress.country = "PL" and totalPrice.currencyCode = "PLN"`                                      |
 | Local    | EPS                 | `eps`                              | `eps`              | AT                                                            | EUR                            | `billingAddress.country = "AT" and totalPrice.currencyCode = "EUR"`                                      |
 | Local    | iDEAL               | `ideal`                            | `ideal`            | NL                                                            | EUR                            | `billingAddress.country = "NL" and totalPrice.currencyCode = "EUR"`                                      |
 | Local    | MyBank              | `mybank`                           | *mybank*³          | IT                                                            | EUR                            | `billingAddress.country = "IT" and totalPrice.currencyCode = "EUR"`                                      |
@@ -80,11 +81,11 @@ after such cart changes.
 
 ² Displaying the Venmo username in the checkout UI is the merchant's responsibility. After a successful Venmo payment, venmoUsername is appended to the merchantReturnUrl as a query parameter. The merchant's return page should read this value from the URL.
 
-³ Venmo, ACH, and MyBank don't have a commercetools Checkout key yet, so no UI defaults are provided at the moment in merchant center. These methods are supposed to be included in future commercetools releases and when the proper key will be available the merchant center reference will be set to match.
+³ Venmo, ACH, and MyBank don't have a commercetools Checkout key yet, so no UI defaults are provided at the moment in the Merchant Center. These methods are supposed to be included in future commercetools releases and when the proper key will be available the merchant center reference will be set to match.
 
 ⁴ You must contact Braintree to enable the required verification method for the checkout flow. For configuring see the enabler [`README.md`](enabler/README.md#ach).
 
-This is your responsibility to configure in the merchant center → checkout application → payment integration the relevant payment methods based on your Braintree account settings, using [payment integration predicates](https://docs.commercetools.com/checkout/payment-integration-predicates#predicate-syntax). The "Recommended predicates" column above shows a starting point for each method: for local payment methods, it's the country/currency pairing the method is fixed to; for ACH, it restricts the method to logged-in customers, since ACH requires vaulting to a Braintree customer and a guest checkout can't complete it. Without the predicate, a guest still sees ACH offered, and the component shows a "Please sign in to use this method." notice instead of the bank account form.
+This is your responsibility to configure in the Merchant Center → Checkout application → payment integration the relevant payment methods based on your Braintree account settings, using [payment integration predicates](https://docs.commercetools.com/checkout/payment-integration-predicates#predicate-syntax). The "Recommended predicates" column above shows a starting point for each method: for local payment methods, it's the country/currency pairing the method is fixed to; for ACH, it restricts the method to logged-in customers, since ACH requires vaulting to a Braintree customer and a guest checkout can't complete it. Without the predicate, a guest still sees ACH offered, and the component shows a "Please sign in to use this method." notice instead of the bank account form.
 
 Express methods only include PayPal Buy Now today.
 
@@ -147,7 +148,7 @@ To use the connector you need to have the following:
   - project key (CTP_PROJECT_KEY) - the key of your commercetools project
   - client ID (CTP_CLIENT_ID) - the ID of your commercetools API client
   - client secret (CTP_CLIENT_SECRET) - the secret of your commercetools API client
-  - scope (CTP_SCOPE) - the scope of your commercetools API client
+  - scope (CTP_SCOPE) - the scope of your commercetools API client; for Checkout, see [Required scopes](https://docs.commercetools.com/learning-implement-checkout/implement-commercetools-checkout/set-up-checkout#required-scopes)
 - [Braintree merchant account](https://developer.paypal.com/braintree/articles/get-started/overview) and [Braintree gateway credentials](https://developer.paypal.com/braintree/articles/control-panel/important-gateway-credentials), namely:
   - merchant ID (BRAINTREE_MERCHANT_ID)
   - public key (BRAINTREE_PUBLIC_KEY)
@@ -169,19 +170,25 @@ The connector does not currently support multi-tenancy (e.g. different `BRAINTRE
 
 The `braintree-notifications` module listens for [Braintree webhooks](https://developer.paypal.com/braintree/docs/guides/webhooks/overview); the connector currently supports listening for local payment methods and ACH Direct Debit notifications.
 
-The URL required to enable these webhooks on the Braintree side is only available once the connector is installed: in the merchant center, go to the connector installation page → **Apps** → `braintree-notifications` to find it.
+The URL required to enable these webhooks on the Braintree side is only available once the connector is installed: in the Merchant Center, go to the connector installation page → **Apps** → `braintree-notifications` to find it.
+
+To register it in the Braintree control panel:
+
+- Log into the Control Panel
+- Click on the gear icon in the top right corner
+- Click API from the drop-down menu
+- Click on Webhooks and create a new Webhook
+- Provide the URL as the Destination URL and add the Local Payments and Transaction webhook messages
+- After creating the webhook you can test the URL by selecting Check URL
 
 ### Checkout options
 
-- CTP_CHECKOUT_URL - the URL of the commercetools checkout (required)
+- CTP_CHECKOUT_URL - the URL of commercetools Checkout (required)
 - CTP_JWKS_URL - the URL of the JWKs endpoint for JWT verification (required)
 - CTP_JWT_ISSUER - the expected issuer of the JWTs (required)
 - VITE_ENABLER_URL and VITE_PROCESSOR_URL - will be available after connector deployment on commercetools
 
 - MERCHANT_RETURN_URL - the URL to which the user will be redirected after the payment is processed.
-
-The connector mode requires braintree-extension, braintree-notification and braintree-events to be installed.
-The checkout mode requires all modules to be installed.
 
 # Local development
 
@@ -219,7 +226,7 @@ correspondingly.
 
 For local authentication (OAuth2 token, session, JWT), see the commercetools [connect-payment-integration-template](https://github.com/commercetools/connect-payment-integration-template). This repository follows the template as closely as possible. It differs in the JWT mock (`docker-dev/jwt-mock`, port `9002`): every new key gets a new `kid`, so a running processor fetches the new key after the mock restarts.
 
-In production, the [Payment Intents API](https://docs.commercetools.com/checkout/payment-intents-api) is called on commercetools' own Checkout host, which forwards to the processor's `POST /operations/payment-intents/:id` route. Locally there's no Checkout host in front of the processor, so that route can be hit directly instead for testing.
+Locally there's no Checkout host in front of the processor, so call its `POST /operations/payment-intents/:id` route directly for testing (see [Entry point](docs/Intents.md#entry-point)).
 
 ## Technology Stack
 
@@ -231,8 +238,4 @@ Feel free to contribute to the project by opening an issue.
 
 ## Additional information
 
-In the docs folder you can find:
-
-- description of each application included (README.md)
-- architecture of the connector (Architecture.pdf)
-- documented PayPal Braintree Commercetools API Postman collection (Braintree.md, Braintree.postman_collection.json)
+See the [docs](docs) folder for the description of each module and further documentation.
