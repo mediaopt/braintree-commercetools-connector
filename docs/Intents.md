@@ -73,8 +73,8 @@ The outcome values are defined by commercetools (see the link above). This conne
   Braintree.
 - **The payment doesn't carry the Braintree payment custom type**, which this connector sets when it creates a
   payment: either another system created the payment, or its type was overwritten later. The answer is rejected and
-  logged with `log.error`. If you are sure it's a Braintree checkout payment with a missing type, set that type
-  with a raw commercetools call, (see `braintree-extension`). The checkout flow only sets one type for payment and
+  logged with `log.error`. If you are sure it's a Braintree Checkout payment with a missing type, set that type
+  with a raw commercetools call, (see `braintree-extension`). The Checkout flow only sets one type for payment and
   it is the Braintree type on creation. So if this type is overwritten by some other part of your system it is your
   responsibility to prevent the override in the future. If the connector can't look up its payment type on
   commercetools, the answer is rejected and logged with `log.error` too; the next call tries the lookup again.

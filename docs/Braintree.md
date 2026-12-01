@@ -1,21 +1,21 @@
-# Commercetools
+# Braintree commercetools API Postman collection
 
-# Braintree Commercetools API Postman collection
+This Postman collection contains examples of requests and responses for most endpoints and commands of the Braintree extension for commercetools. For every command the smallest possible payload is given. Please find optional fields in the related official documentation.
 
-This Postman collection contains examples of requests and responses for most endpoints and commands of the Braintree extension for Commercetools. For every command the smallest possible payload is given. Please find optional fields in the related official documentation.
+The Payment Intents examples for the Checkout mode are in the collection's "Checkout" → "Payment Intents" folder; the rules are in [Intents.md](Intents.md).
 
 ## Disclaimer
 
-This is not the official Braintree documentation. Please see [here](http://docs.commercetools.com/) for a complete and approved documentation of the Braintree.
+This is not the official Braintree documentation. Please see [here](https://developer.paypal.com/braintree/docs) for a complete and approved documentation of the Braintree.
 
 ## How to use
 
-**:warning: Be aware that postman automatically synchronizes environment variables (including your API client credentials) to your workspace if logged in.** **Use this collection only for development purposes and non-production projects.**
+**:warning: Be aware that Postman automatically synchronizes environment variables (including your API client credentials) to your workspace if logged in.** **Use this collection only for development purposes and non-production projects.**
 
 To use this collection in Postman please perform the following steps:
 
 1. Download and install the Postman Client
-2. Import the collection.json and [template.json](https://github.com/commercetools/commercetools-postman-collection/blob/master/api/template.json) in your postman application
+2. Import the collection.json and [template.json](https://github.com/commercetools/commercetools-postman-collection/blob/master/api/template.json) in your Postman application
 3. In the Merchant Center, create a new API Client and fill in the client credentials in your environment
 4. Obtain an access token by sending the "Authorization/Obtain access token" request at the bottom of the request list. Now you can use all other endpoints
 
@@ -189,7 +189,7 @@ The request data needs to be provided as an json encoded string.
 
 ### 1. SetCustomerId
 
-Set the braintree customer id of a customer. This is only for testing. The braintree customer id is normally set when using the findCustomerRequest or createCustomerRequest.
+Set the Braintree customer id of a customer. This is only for testing. The Braintree customer id is normally set when using the findCustomerRequest or createCustomerRequest.
 
 **_Endpoint:_**
 
