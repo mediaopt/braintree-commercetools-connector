@@ -66,9 +66,11 @@
     "vite-plugin-css-injected-by-js": "3.5.2"
   },
   "resolutions": {
-    "brace-expansion": "^5.0.8"
+    "brace-expansion": "^5.0.8",
+    "parse5": "^8.1.1"
   },
   "overrides": {
-    "brace-expansion": "^5.0.8"
+    "brace-expansion": "^5.0.8",
+    "parse5": "^8.1.1"
   }
 }
